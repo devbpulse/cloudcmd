@@ -30,3 +30,4 @@ modules/emitify
 dist
 dist-dev
 
+config.bat
