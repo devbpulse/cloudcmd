@@ -48,10 +48,11 @@
     "dirs_test": "test bin/release.js webpack.config.js cssnano.config.js .webpack client/**/*.spec.js server/**/*.spec.js common/**/*.spec.js"
   },
   "scripts": {
-    "start": "node bin/cloudcmd.js",
-    "start:dev": "NODE_ENV=development node bin/cloudcmd.js",
-    "build:start": "redrun build:client start",
-    "build:start:dev": "redrun build:client:dev start:dev",
+    "start": "node init && node bin/cloudcmd.js",
+    "start:pnp": "node init && node -r ./.pnp bin/cloudcmd.js",
+    "start:dev": "node init && NODE_ENV=development node bin/cloudcmd.js",
+    "build:start": "node init && redrun build:client start",
+    "build:start:dev": "node init && redrun build:client:dev start:dev",
     "lint": "redrun lint:*",
     "lint:server": "eslint -c .eslintrc.server $npm_package_config_dirs --ignore-pattern *.spec.js",
     "lint:test": "eslint $npm_package_config_dirs_test",
@@ -105,9 +106,9 @@
     "watch:coverage": "nodemon -w server -w test -w common -x \"npm run coverage\"",
     "w:c": "redrun watch:client",
     "w:c:d": "redrun watch:client:dev",
-    "build": "redrun 6to5:*",
-    "build:client": "redrun 6to5:client",
-    "build:client:dev": "redrun 6to5:client:dev",
+    "build": "node init && redrun 6to5:*",
+    "build:client": "node init && redrun 6to5:client",
+    "build:client:dev": "node init && redrun 6to5:client:dev",
     "heroku-postbuild": "redrun 6to5:client"
   },
   "directories": {
@@ -241,5 +242,8 @@
   "main": "server/cloudcmd.js",
   "publishConfig": {
     "access": "public"
+  },
+  "installConfig": {
+    "pnp": true
   }
 }
